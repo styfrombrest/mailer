@@ -1,3 +1,3 @@
 export { sendMail } from "./sendMail";
 
-export type { IMailOptions, ISendMailerOptions } from "./types";
+export type { IMailOptions, ISendMailerOptions, ISentMessageInfo } from "./types";

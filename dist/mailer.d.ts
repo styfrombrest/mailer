@@ -1,5 +1,3 @@
-import * as SMTPTransport from 'nodemailer/lib/smtp-transport';
-
 interface IMailOptions {
     from: string;
     to: string;
@@ -16,8 +14,19 @@ interface ISendMailerOptions {
         pass: string;
     };
 }
+interface ISentMessageInfo {
+    envelope: {
+        from: string | false;
+        to: string[];
+    };
+    messageId: string;
+    accepted: string[];
+    rejected: string[];
+    pending?: string[];
+    response: string;
+}
 
-declare const sendMail: (config: ISendMailerOptions, mailOptions: IMailOptions) => Promise<SMTPTransport.SentMessageInfo>;
+declare const sendMail: (config: ISendMailerOptions, mailOptions: IMailOptions) => Promise<ISentMessageInfo>;
 
 export { sendMail };
-export type { IMailOptions, ISendMailerOptions };
+export type { IMailOptions, ISendMailerOptions, ISentMessageInfo };

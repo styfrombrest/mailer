@@ -14,3 +14,14 @@ export interface ISendMailerOptions {
         pass: string;
     };
 }
+export interface ISentMessageInfo {
+    envelope: {
+        from: string | false;
+        to: string[];
+    };
+    messageId: string;
+    accepted: string[];
+    rejected: string[];
+    pending?: string[];
+    response: string;
+}

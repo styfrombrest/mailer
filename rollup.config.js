@@ -1,7 +1,6 @@
-// Contents of the file /rollup.config.js
-import typescript from '@rollup/plugin-typescript';
 import dts from "rollup-plugin-dts";
 
+// tsc compiles src/ to build/ first; rollup only bundles that output.
 const config = [
   {
     input: 'build/index.js',
@@ -15,10 +14,6 @@ const config = [
       sourcemap: true,
     }],
     external: ['nodemailer'],
-    plugins: [typescript({
-      tsconfig: './tsconfig.json',
-      outDir: './dist'
-    })]
   }, {
     input: 'build/index.d.ts',
     output: {
